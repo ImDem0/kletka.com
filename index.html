@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Клетка: школа Scratch</title>
+<meta name="claude:search" content="Сайт школы Scratch с титульной страницей, уроками с теорией и практикой, выбором тарифа, разделом о нас и контактами. Оформлен как тетрадь в клетку с анимированной сценой.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><a class="logo" href="#home">Клетка</a><nav class="menu" aria-label="Меню"><a href="#home">Главная</a><a href="#course">Теория</a><a href="#practice">Практика</a><a href="#ktp">КТП</a><a href="#test">Тест</a><a href="#cert">Сертификат</a><a href="#plans">Тарифы</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav></div>
+
+<section class="page" id="home"><div class="two"><div><h1>Придумай игру и собери её сам</h1><p>Школа Scratch для детей 7–12 лет. Десять уроков: от первого «Привет!» до своей игры с очками и жизнями.</p><a class="go" href="#course">Начать учиться</a></div>
+<div><div class="stage"><div id="dot"></div></div><div class="script" id="demo"><span class="b e">когда щёлкнут по флажку</span><span class="b m">идти вправо</span><span class="b m">подпрыгнуть</span><span class="b m">повернуться и вернуться</span></div></div></div></section>
+
+<section class="page" id="course"><h2>Теория</h2><p id="tpt"></p><div class="course"><div class="list" id="tnav"></div><div class="main" id="tmain"></div></div></section>
+
+<section class="page" id="practice"><h2>Практика в редакторе scratch.mit.edu</h2><p id="ppt"></p><div class="course"><div class="list" id="pnav"></div><div class="main" id="pmain"></div></div></section>
+
+<section class="page" id="ktp"><h2>Календарно-тематическое планирование</h2><p>Курс «Программирование в Scratch», 7–12 лет. Всего 20 часов: 2 занятия в неделю по 1 часу, 10 недель.</p><p>Цель: научить составлять алгоритмы и создавать собственные проекты в Scratch.</p><div class="scroll"><table><thead><tr><th>№</th><th>Неделя</th><th>Тема занятия</th><th>Часы</th><th>Ожидаемый результат</th><th>Форма контроля</th><th>Дата</th></tr></thead><tbody id="plan"></tbody></table></div></section>
+
+<section class="page" id="test"><h2>Итоговый тест</h2><p>10 вопросов. Чтобы сдать, нужно не меньше 7 правильных ответов.</p><div id="quiz"></div><button class="pick" id="finish">Проверить</button><p id="score" role="status"></p></section>
+
+<section class="page" id="cert"><div class="cert"><h2>Сертификат</h2><p>подтверждает, что</p><div class="line"></div><small>фамилия, имя, отчество</small><p>прошёл(а) курс «Программирование в Scratch» объёмом 20 часов</p><div class="signs"><div><div class="line"></div><small>дата выдачи</small></div><div><div class="line"></div><small>подпись преподавателя</small></div></div><p>Школа Scratch «Клетка»</p></div><p class="noprint">Чтобы распечатать или сохранить в PDF, нажмите Ctrl+P и выберите альбомную ориентацию.</p></section>
+
+<section class="page" id="plans"><h2>Выбери тариф</h2><p>Цены указаны для примера.</p><div class="scroll"><table><tr><th>Тариф</th><th>Что входит</th><th>Цена в месяц</th><th></th></tr>
+<tr><td>Самостоятельный</td><td>Все уроки и задания</td><td>0 ₸</td><td><button class="pick">Выбрать</button></td></tr>
+<tr><td>С наставником</td><td>Уроки и проверка проектов раз в неделю</td><td>10 000 ₸</td><td><button class="pick">Выбрать</button></td></tr>
+<tr><td>Группа</td><td>Два занятия в неделю в группе до 8 человек</td><td>18 000 ₸</td><td><button class="pick">Выбрать</button></td></tr></table></div></section>
+
+<section class="page" id="about"><h2>О нас</h2><p>«Клетка» учит программированию через собственные проекты. Сначала короткая теория, потом сразу практика в редакторе.</p><p>Ошибка в скрипте — обычная часть урока: ищем блок, который работает не так, меняем и запускаем снова.</p></section>
+
+<section class="page" id="contacts"><h2>Контакты</h2><p id="chosen">Тариф пока не выбран.</p><p>Телефон: +7 (___) ___-__-__<br>Почта: ваша-почта@пример.kz<br>Адрес: город, улица, дом</p></section>
+
+<footer>Школа Scratch «Клетка»</footer>
+<script src="script.js"></script>
+</body>
+</html>

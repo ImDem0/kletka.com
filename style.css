@@ -1,0 +1,42 @@
+:root{--bg:#fbfdff;--grid:#dbe7f5;--ink:#14288a;--text:#1c2133;--mark:#ffe14d;--red:#e0435c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101c3a;--grid:#1d2d55;--ink:#b9ccff;--text:#eef2ff;--mark:#8a6d00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101c3a;--grid:#1d2d55;--ink:#b9ccff;--text:#eef2ff;--mark:#8a6d00;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:17px/1.6 "Golos Text",system-ui,sans-serif;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.top,.page,footer{max-width:1000px;margin:auto;padding:16px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid var(--ink)}
+h1,h2,.logo{font-family:Unbounded,system-ui,sans-serif;color:var(--ink);line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 16px}
+.logo{font-weight:800;text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:4px 18px}
+.menu a{color:var(--text);text-decoration:none;padding:2px 4px}
+.menu a[aria-current]{background:var(--mark)}
+.page{display:none;padding-top:32px;animation:in .4s ease-out}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.go,.pick{display:inline-block;font:600 1rem "Golos Text",sans-serif;background:var(--mark);color:var(--text);border:2px solid var(--text);box-shadow:4px 4px 0 var(--text);padding:10px 20px;text-decoration:none;cursor:pointer}
+.go:active,.pick:active{transform:translate(4px,4px);box-shadow:none}
+.stage{position:relative;height:200px;border:2px solid var(--ink);background:var(--bg)}
+#dot{position:absolute;left:8%;top:130px;width:46px;height:46px;border-radius:50% 50% 8px 50%;background:var(--red);transition:left .7s,top .35s,transform .7s}
+#dot::after{content:"";position:absolute;right:10px;top:12px;width:9px;height:9px;border-radius:50%;background:#fff}
+.script{margin:12px 0;display:flex;flex-direction:column;align-items:flex-start}
+.b{color:#fff;font-weight:600;padding:5px 14px;border-radius:5px;margin-top:2px;font-size:.95rem;transition:transform .2s,outline-color .2s;outline:3px solid transparent}
+.b.now{transform:translateX(16px);outline-color:var(--mark)}
+.q{background:#1f7f9e}.e{background:#8a6500;border-radius:18px 18px 5px 5px}.m{background:#2f6fd0}.l{background:#7b4fd6}.c{background:#a85f00}.s{background:#a8459f}.v{background:#c25400}
+.course{display:grid;grid-template-columns:240px 1fr;gap:24px}
+.list button,.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:0;border-bottom:1px solid var(--ink);padding:8px;cursor:pointer}
+.list button[aria-current="true"]{background:var(--mark)}
+.main{background:var(--bg);border-left:3px solid var(--red);padding:0 20px 20px;min-width:0}
+.opt{border:1px solid var(--ink);margin-bottom:6px}.ok{border:3px solid #2e9e5b}.no{border:3px solid var(--red)}
+label{display:block;margin:6px 0}progress{width:100%;accent-color:var(--ink)}
+table{border-collapse:collapse;width:100%;background:var(--bg)}th,td{border:1px solid var(--ink);padding:10px;text-align:left}
+.scroll{overflow-x:auto}.sel{background:var(--mark)}
+footer{margin-top:40px;border-top:2px solid var(--ink)}
+@media(max-width:700px){.two,.course{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cert{background:#fff;color:#1c2133;border:8px double #14288a;padding:32px 24px;text-align:center}.cert h2{color:#14288a;font-size:2rem;margin:0}
+.line{border-bottom:1px solid #1c2133;height:40px;max-width:520px;margin:auto}.signs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+fieldset{background:var(--bg);border:1px solid var(--ink);margin:0 0 12px}
+@page{size:landscape}
+@media print{.top,footer,.noprint{display:none!important}body{background:#fff}.page{animation:none;padding:0}.cert{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
