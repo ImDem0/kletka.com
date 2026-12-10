@@ -91,7 +91,7 @@ let passed=false,cert=null;
 try{passed=localStorage.getItem("sc2ok")=="1";cert=JSON.parse(localStorage.getItem("sc2cert"))}catch(e){}
 function certShow(){$("certlock").hidden=passed;$("certask").hidden=!passed||!!cert;$("certview").hidden=!passed||!cert;
 if(passed&&cert){$("cname").textContent=cert.name;$("cdate").textContent=cert.date}}
-const ruDate=(d=new Date())=>`${d.getDate()} ${["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"][d.getMonth()]} ${d.getFullYear()} г.`;
+const ruDate=(d=new Date())=>[d.getDate(),d.getMonth()+1].map(n=>String(n).padStart(2,"0")).join(".")+"."+d.getFullYear();
 function certMake(){const v=$("fio").value.trim().replace(/\s+/g," ");
 if(v.split(" ").length<2||!/^[\p{L}\-.' ’]+$/u.test(v)){$("fioerr").textContent="Введите фамилию и имя (и отчество, если оно есть) буквами.";return}
 cert={name:v.replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),date:ruDate()};
@@ -99,13 +99,23 @@ try{localStorage.setItem("sc2cert",JSON.stringify(cert))}catch(e){}
 $("fioerr").textContent="";certShow()}
 $("mkcert").onclick=certMake;
 $("fio").onkeydown=e=>{if(e.key=="Enter")certMake()};
+$("pdf").onclick=async()=>{
+if(!window.html2canvas||!window.jspdf){print();return} // нет интернета для библиотек: откроется печать, там «Сохранить как PDF»
+const b=$("pdf");b.disabled=true;b.textContent="Готовим PDF…";
+try{const c=await html2canvas(document.querySelector("#certview .cert"),{scale:2,backgroundColor:"#ffffff",scrollX:0,scrollY:-scrollY});
+const pdf=new jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=10;
+let w=pw-2*m,h=w*c.height/c.width;if(h>ph-2*m){h=ph-2*m;w=h*c.width/c.height}
+pdf.addImage(c.toDataURL("image/png"),"PNG",(pw-w)/2,(ph-h)/2,w,h);pdf.save("Сертификат - "+cert.name+".pdf")}
+catch(e){print()}
+b.disabled=false;b.textContent="Скачать PDF"};
 $("rename").onclick=()=>{$("fio").value=cert?cert.name:"";cert=null;try{localStorage.removeItem("sc2cert")}catch(e){}certShow();$("fio").focus()};
 
 $("finish").onclick=()=>{const c=[...document.querySelectorAll("#quiz input:checked")];
 if(c.length<T.length){$("score").textContent=`Ответьте на все вопросы. Сейчас: ${c.length} из ${T.length}.`;return}
 const ok=c.filter(x=>x.value=="0"),n=ok.length,pts=sum(ok.map(x=>+x.dataset.w)),key=c.filter(x=>x.value!="0"&&x.dataset.w=="3").length;
 const res=`Правильных ответов: ${n} из ${T.length}. Баллов: ${pts} из ${MAX} (нужно ${NEED}). `;
-if(pts>=NEED){passed=true;try{localStorage.setItem("sc2ok","1")}catch(e){}$("score").innerHTML=res+'Тест сдан! <a href="#cert">Получить сертификат</a>'}
+if(pts>=NEED){passed=true;cert=null;try{localStorage.setItem("sc2ok","1");localStorage.removeItem("sc2cert")}catch(e){}
+$("score").textContent=res+"Тест сдан!";$("fio").value="";location.hash="cert"}
 else $("score").textContent=res+(key?`Ошибок в вопросах высокого приоритета: ${key}. `:"")+"Повторите теорию и попробуйте ещё раз."};
 const pages=["home","course","practice","ktp","test","cert","plans","about","contacts"];
 function route(){const h=location.hash.slice(1),p=pages.includes(h)?h:"home";

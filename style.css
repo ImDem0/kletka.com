@@ -44,3 +44,4 @@ input[type=text]{font:inherit;color:var(--text);background:var(--bg);border:2px 
 #quiz h3{font-family:Unbounded,system-ui,sans-serif;color:var(--ink);font-size:1.1rem;margin:24px 0 8px}
 .line.name{display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-weight:600;font-size:1.3rem}
 .sig{position:relative}.sig svg{position:absolute;left:50%;bottom:0;width:180px;height:72px;transform:translateX(-50%);overflow:visible}
+.noprint .pick{margin:0 16px 12px 0}
